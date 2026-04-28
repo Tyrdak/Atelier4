@@ -12,6 +12,9 @@ public class Gladiator(string name, int health, int strength, int armor)
 
     public void Attack(Gladiator opponent, IDice dice)
     {
+        if (ReferenceEquals(this, opponent))
+            throw new InvalidOperationException("A gladiator cannot attack itself.");
+
         var score = dice.Roll();
         EnsureValidRoll(score);
         throw new NotImplementedException("To be done");

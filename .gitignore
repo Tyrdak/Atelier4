@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+TestResults/
+*.trx
+*.coverage
+
+# Outils locaux (ruflo)
+ruvector.db
+agentdb.rvf
+agentdb.rvf.lock

@@ -1,0 +1,23 @@
+using GladiatorArena;
+using GladiatorArena.Tests.TestDoubles;
+
+namespace GladiatorArena.Tests;
+
+[TestClass]
+public class GladiatorAttackTests
+{
+    [TestMethod]
+    [DataRow(0)]
+    [DataRow(7)]
+    [DataRow(-1)]
+    public void Attack_LanceQuandDeHorsPlage(int valeurTruquee)
+    {
+        var attaquant = new Gladiator("Spartacus", health: 100, strength: 10, armor: 2);
+        var defenseur = new Gladiator("Crixus", health: 100, strength: 8, armor: 4);
+        var de = new FixedDice(valeurTruquee);
+
+        Action act = () => attaquant.Attack(defenseur, de);
+
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(act);
+    }
+}

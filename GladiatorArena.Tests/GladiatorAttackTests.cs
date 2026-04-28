@@ -20,4 +20,15 @@ public class GladiatorAttackTests
 
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(act);
     }
+
+    [TestMethod]
+    public void Attack_LanceQuandGladiateurSAttaqueLuiMeme()
+    {
+        var spartacus = new Gladiator("Spartacus", health: 100, strength: 10, armor: 2);
+        var de = new FixedDice(3);
+
+        Action act = () => spartacus.Attack(spartacus, de);
+
+        Assert.ThrowsExactly<InvalidOperationException>(act);
+    }
 }

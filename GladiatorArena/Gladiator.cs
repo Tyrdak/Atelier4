@@ -17,8 +17,13 @@ public class Gladiator(string name, int health, int strength, int armor)
         var score = dice.Roll();
         EnsureValidRoll(score);
 
-        var damage = score + Strength - opponent.Armor;
+        var damage = ComputeDamage(score, opponent.Armor);
         opponent.Health -= damage;
+    }
+
+    private int ComputeDamage(int score, int opponentArmor)
+    {
+        return score + Strength - opponentArmor;
     }
 
     private void EnsureDistinctOpponent(Gladiator opponent)

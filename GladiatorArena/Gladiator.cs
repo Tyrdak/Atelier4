@@ -23,7 +23,7 @@ public class Gladiator(string name, int health, int strength, int armor)
 
     private int ComputeDamage(int score, int opponentArmor)
     {
-        return score + Strength - opponentArmor;
+        return Math.Max(0, score + Strength - opponentArmor);
     }
 
     private void EnsureDistinctOpponent(Gladiator opponent)

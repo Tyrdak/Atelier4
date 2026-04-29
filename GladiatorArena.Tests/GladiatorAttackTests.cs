@@ -31,4 +31,17 @@ public class GladiatorAttackTests
 
         Assert.ThrowsExactly<InvalidOperationException>(act);
     }
+
+    [TestMethod]
+    public void Attack_AttaqueStandard_DefenseurPerdDePlusForceMoinsArmure()
+    {
+        var attaquant = new Gladiator("Spartacus", health: 100, strength: 10, armor: 2);
+        var defenseur = new Gladiator("Crixus", health: 100, strength: 8, armor: 4);
+        var de = new FixedDice(3);
+
+        attaquant.Attack(defenseur, de);
+
+        // 3 (dé) + 10 (force) - 4 (armure) = 9
+        Assert.AreEqual(91, defenseur.Health);
+    }
 }

@@ -59,4 +59,17 @@ public class GladiatorAttackTests
         // 2e:  5 + 10 - 4 = 11 -> 80
         Assert.AreEqual(80, defenseur.Health);
     }
+
+    [TestMethod]
+    public void Attack_ArmureSuperieureALaForce_NeFaitAucunDegat()
+    {
+        var attaquant = new Gladiator("Spartacus", health: 100, strength: 2, armor: 1);
+        var tank = new Gladiator("Murmillo", health: 100, strength: 5, armor: 50);
+        var de = new FixedDice(3);
+
+        attaquant.Attack(tank, de);
+
+        // 3 + 2 - 50 = -45 -> clamp à 0
+        Assert.AreEqual(100, tank.Health);
+    }
 }

@@ -44,4 +44,19 @@ public class GladiatorAttackTests
         // 3 (dé) + 10 (force) - 4 (armure) = 9
         Assert.AreEqual(91, defenseur.Health);
     }
+
+    [TestMethod]
+    public void Attack_DeuxAttaquesConsecutives_LesDegatsSAccumulent()
+    {
+        var attaquant = new Gladiator("Spartacus", health: 100, strength: 10, armor: 2);
+        var defenseur = new Gladiator("Crixus", health: 100, strength: 8, armor: 4);
+        var de = new SequenceDice(3, 5);
+
+        attaquant.Attack(defenseur, de);
+        attaquant.Attack(defenseur, de);
+
+        // 1re: 3 + 10 - 4 =  9 -> 91
+        // 2e:  5 + 10 - 4 = 11 -> 80
+        Assert.AreEqual(80, defenseur.Health);
+    }
 }

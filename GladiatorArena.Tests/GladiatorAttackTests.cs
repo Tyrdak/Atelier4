@@ -72,4 +72,17 @@ public class GladiatorAttackTests
         // 3 + 2 - 50 = -45 -> clamp à 0
         Assert.AreEqual(100, tank.Health);
     }
+
+    [TestMethod]
+    public void Attack_CoupCritique_DoubleDeEtForceAvantArmure()
+    {
+        var attaquant = new Gladiator("Spartacus", health: 100, strength: 10, armor: 2);
+        var defenseur = new Gladiator("Crixus", health: 100, strength: 8, armor: 4);
+        var de = new FixedDice(6);
+
+        attaquant.Attack(defenseur, de);
+
+        // (6 + 10) * 2 - 4 = 28
+        Assert.AreEqual(72, defenseur.Health);
+    }
 }

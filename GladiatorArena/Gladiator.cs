@@ -19,8 +19,11 @@ public class Gladiator(string name, int health, int strength, int armor)
         EnsureValidRoll(score);
 
         var damage = ComputeDamage(score, opponent.Armor);
-        opponent.Health = Math.Max(0, opponent.Health - damage);
+        opponent.TakeDamage(damage);
     }
+
+    private void TakeDamage(int damage)
+        => Health = Math.Max(0, Health - damage);
 
     private int ComputeDamage(int score, int opponentArmor)
     {

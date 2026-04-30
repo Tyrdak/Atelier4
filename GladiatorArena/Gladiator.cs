@@ -4,6 +4,7 @@ public class Gladiator(string name, int health, int strength, int armor)
 {
     private const int MinDiceFace = 1;
     private const int MaxDiceFace = 6;
+    private const int CriticalRoll = MaxDiceFace;
 
     public string Name { get; } = name;
     public int Health { get; private set; } = health;
@@ -24,7 +25,7 @@ public class Gladiator(string name, int health, int strength, int armor)
     private int ComputeDamage(int score, int opponentArmor)
     {
         var hitPower = score + Strength;
-        if (score == 6)
+        if (score == CriticalRoll)
             hitPower *= 2;
         return Math.Max(0, hitPower - opponentArmor);
     }

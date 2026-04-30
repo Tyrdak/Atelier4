@@ -85,4 +85,16 @@ public class GladiatorAttackTests
         // (6 + 10) * 2 - 4 = 28
         Assert.AreEqual(72, defenseur.Health);
     }
+
+    [TestMethod]
+    public void Attack_DegatsSuperieursAuxPV_HealthClampAZero()
+    {
+        var attaquant = new Gladiator("Spartacus", health: 100, strength: 50, armor: 2);
+        var defenseur = new Gladiator("Crixus", health: 5, strength: 8, armor: 0);
+        var de = new FixedDice(6);
+
+        attaquant.Attack(defenseur, de);
+
+        Assert.AreEqual(0, defenseur.Health);
+    }
 }
